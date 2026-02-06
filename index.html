@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>my-react-app</title>
+
+    <script>
+      const sidebar = document.getElementById('sidebar');
+  const footer = document.getElementById('footer');
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        // Footer is visible – stop the sidebar from being fixed
+        sidebar.classList.remove('fixed');
+        sidebar.classList.add('stopped');
+      } else {
+        // Footer is not visible – make the sidebar fixed
+        sidebar.classList.remove('stopped');
+        sidebar.classList.add('fixed');
+      }
+    },
+    {
+      root: null,
+      threshold: 0,
+    }
+  );
+
+  observer.observe(footer);
+    </script>
+
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.jsx">
+      ScrollReveal().reveal("section", {
+      duration: 900,
+      distance: "50px",
+      origin: "bottom",
+      easing: "ease-in-out",
+      interval: 130,
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+
+    window.scrollTo({
+      top: target.offsetTop,
+      behavior: "smooth"
+    });
+
+    document.documentElement.style.setProperty("scroll-behavior", "smooth");
+    setTimeout(() => {
+      document.documentElement.style.removeProperty("scroll-behavior");
+    }, 400); 
+  });
+});
+
+const dropdownBtn = document.getElementById("dropBtn");
+const dropdownMenu = document.getElementById("menu");
+
+dropdownBtn.addEventListener("click", () => {
+  dropdownMenu.classList.toggle("hidden");
+});
+
+document.addEventListener("click", (e) => {
+  if (!dropdownMenu.contains("hidden")) {
+    const clickOnMenu = dropdownMenu.contains(e.target);
+    const clickBtn = dropdownBtn.contains(e.target);
+
+    if (!clickOnMenu && !clickBtn) {
+      dropdownMenu.classList.add("hidden");
+    }
+  }
+});
+
+const greeting = document.getElementById("greeting");
+greeting.style.color = "blue";
+    </script>
+  </body>
+</html>
